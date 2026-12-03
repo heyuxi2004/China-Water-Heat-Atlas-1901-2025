@@ -34,7 +34,7 @@
     </header>
 
     <div class="atlas-intro">
-      <div><p class="eyebrow">中国 · 降水的空间与时间</p><h2>读懂每一年的雨</h2><p>悬停，查看最近一年的区域平均降水；点击，追溯自 1901 年以来的变化。</p></div>
+      <div><p class="eyebrow">中国 · 降水的空间与时间</p><h2>读懂每一年的雨</h2><p>悬停，查看2025年的区域平均降水；点击，追溯自 1901 年以来的变化。</p></div>
       <div class="data-status" id="data-status" role="status">正在载入边界与降水统计…</div>
     </div>
 
@@ -57,13 +57,14 @@
             <defs id="map-photo-defs"></defs>
             <g id="map-camera"><g id="graticule"></g><g id="south-sea-main" aria-hidden="true" pointer-events="none"></g><g id="map-features"></g><g id="map-labels"></g></g><g id="map-scale"></g>
           </svg>
-          <svg id="sea-inset-svg" viewBox="785 465 230 205" role="img" aria-label="南海诸岛附图"><g id="scs-inset"><rect x="790" y="470" width="220" height="192" rx="12"></rect><text x="805" y="493">南海诸岛</text><g id="scs-features"></g></g></svg>
           <div class="map-navigation" aria-label="地图缩放"><button id="zoom-in" type="button" aria-label="放大地图">＋</button><button id="zoom-out" type="button" aria-label="缩小地图">－</button><button id="zoom-reset" type="button" aria-label="地图复位">复位</button><span id="zoom-label">100%</span></div>
           <div class="map-tooltip" id="map-tooltip" role="status" hidden></div>
           <div class="map-empty" id="map-empty" hidden>地图边界暂时无法载入。请检查同目录的 data/web-bundle.js 与数据文件。</div>
         </div>
-        <div class="legend"><div><span>年降水量</span><small>mm/年 · 区域面积加权平均</small></div><div class="legend-scale" id="legend-scale"></div><span class="legend-missing"><i></i>无可靠数值</span></div>
-        <p class="map-footnote">GS(2025)5996号</p>
+        <div class="map-bottom">
+          <div class="map-bottom-info"><div class="legend"><div><span>年降水量</span><small>mm/年 · 区域面积加权平均</small></div><div class="legend-scale" id="legend-scale"></div></div><p class="map-footnote">GS(2025)5996号</p></div>
+          <svg id="sea-inset-svg" viewBox="785 465 230 205" role="img" aria-label="南海诸岛附图"><g id="scs-inset"><rect x="790" y="470" width="220" height="192" rx="12"></rect><text x="805" y="493">南海诸岛</text><g id="scs-features"></g></g></svg>
+        </div>
       </section>
 
       <aside class="detail panel" id="detail" aria-labelledby="detail-title">
