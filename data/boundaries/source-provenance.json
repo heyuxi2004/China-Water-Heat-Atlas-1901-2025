@@ -1,0 +1,17 @@
+{
+  "provider": "Alibaba Cloud DataV GeoAtlas / AMAP Open Platform",
+  "dataset_version": "areas_v3",
+  "provider_stated_update": "2021-05",
+  "download_date": "2026-12-02",
+  "verified_date": "2026-12-03",
+  "catalog_url": "https://datav.aliyun.com/portal/school/atlas/atlas_publish",
+  "current_selector_url": "https://datav.aliyun.com/portal/school/atlas/area_selector",
+  "documentation_url": "https://help.aliyun.com/en/datav/datav-7-0/user-guide/datav-geoatlas-widgets/",
+  "api_pattern": "https://geo.datav.aliyun.com/areas_v3/bound/{adcode}_full.json",
+  "provider_usage_note": "For learning and communication only; copyright questions refer to AMAP Open Platform.",
+  "provider_platform_basemap_review_number": "GS(2025)5996号",
+  "review_number_scope": "Observed in official platform search-index attribution. Downloaded GeoJSON contains no review-number metadata. Official applicability to an independently rendered derivative map has not been confirmed.",
+  "raw_files": "data/boundaries/raw-datav/",
+  "processing": "Approximate iterative GCJ-02 to WGS84 conversion; invalid-polygon repairs recorded in boundary_report.json; rainfall attached by administrative code.",
+  "decision": "Retain this documented source. Do not label the atlas as separately approved or assign an unrelated standard-map review number."
+}

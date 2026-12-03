@@ -1,0 +1,21 @@
+{
+  "description": "Official observations for reference; kept separate from Peng grid spatial means.",
+  "records": [
+    {
+      "code": "810000",
+      "year": 2025,
+      "precipitation_mm": 2558.7,
+      "metric": "香港天文台站年总雨量（非全港面积平均）",
+      "source": "香港天文台：The Year's Weather 2025",
+      "url": "https://www.hko.gov.hk/en/wxinfo/pastwx/2025/ywx2025.htm"
+    },
+    {
+      "code": "820000",
+      "year": 2025,
+      "precipitation_mm": 1891.0,
+      "metric": "澳门年鉴公布年总雨量（非本项目格网面积平均）",
+      "source": "澳门新闻局：《2026澳门年鉴》地理及人口章节",
+      "url": "https://yearbook.gcs.gov.mo/yearbook_pdf/2026/myb2026cPA01CH21.pdf"
+    }
+  ]
+}

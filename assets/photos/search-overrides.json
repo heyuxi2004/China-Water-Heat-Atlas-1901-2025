@@ -1,0 +1,94 @@
+{
+  "110105": {
+    "landmark": "国家体育场",
+    "query": "Beijing National Stadium"
+  },
+  "110111": {
+    "landmark": "云居寺",
+    "query": "Yunju Temple"
+  },
+  "110112": {
+    "landmark": "燃灯塔",
+    "query": "Tongzhou Pagoda"
+  },
+  "110115": {
+    "landmark": "南海子公园",
+    "query": "Nanhaizi Park Beijing"
+  },
+  "120112": {
+    "landmark": "天津大学北洋园校区",
+    "query": "Tianjin University Peiyangyuan"
+  },
+  "120113": {
+    "landmark": "北运河郊野公园",
+    "query": "Beichen Tianjin park"
+  },
+  "120114": {
+    "landmark": "佛罗伦萨小镇",
+    "query": "Florentia Village Tianjin"
+  },
+  "120117": {
+    "landmark": "七里海",
+    "query": "Qilihai wetland"
+  },
+  "120118": {
+    "landmark": "萨马兰奇纪念馆",
+    "query": "Samaranch Memorial Tianjin"
+  },
+  "131000": {
+    "landmark": "天下第一城",
+    "query": "Grand Epoch City"
+  },
+  "140300": {
+    "landmark": "娘子关",
+    "query": "Niangzi Pass"
+  },
+  "150300": {
+    "landmark": "乌海湖",
+    "query": "Wuhai Lake"
+  },
+  "220600": {
+    "landmark": "长白山天池",
+    "query": "Heaven Lake Changbai"
+  },
+  "222400": {
+    "landmark": "长白山",
+    "query": "Changbai Mountains landscape"
+  },
+  "230300": {
+    "landmark": "兴凯湖",
+    "query": "Lake Khanka shore"
+  },
+  "231200": {
+    "landmark": "绥化城市风景",
+    "query": "Suihua city"
+  },
+  "310118": {
+    "landmark": "朱家角",
+    "query": "Zhujiajiao bridge"
+  },
+  "421300": {
+    "landmark": "随州博物馆",
+    "query": "Suizhou Museum"
+  },
+  "422800": {
+    "landmark": "恩施大峡谷",
+    "query": "Enshi Grand Canyon"
+  },
+  "620600": {
+    "landmark": "雷台",
+    "query": "Leitai Temple Wuwei"
+  },
+  "540600": {
+    "landmark": "当惹雍错",
+    "query": "Tangra Yumco shore"
+  },
+  "652700": {
+    "landmark": "赛里木湖",
+    "query": "Sayram Lake shore"
+  },
+  "532300": {
+    "landmark": "元谋土林",
+    "query": "Yuanmou Earth Forest"
+  }
+}

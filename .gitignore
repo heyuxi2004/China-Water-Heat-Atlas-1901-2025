@@ -1,0 +1,10 @@
+# 审查截图与中间报告，不随网页发布
+reports/
+data/processed/checkpoints/
+scripts/__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 还原用的旧版统计，不上传
+data/processed/rainfall_admin.before_missing_fill.json

@@ -1,0 +1,392 @@
+{
+  "province_count": 34,
+  "subregion_count": 475,
+  "provinces_without_subregions": [
+    "台湾省"
+  ],
+  "repaired_self_intersections": [
+    {
+      "code": "110000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "110113",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "120000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "130000",
+      "area_change_fraction": 2.45e-06
+    },
+    {
+      "code": "130200",
+      "area_change_fraction": 2.07e-06
+    },
+    {
+      "code": "220100",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "220200",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "230800",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "320000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "330000",
+      "area_change_fraction": 6.08e-06
+    },
+    {
+      "code": "330200",
+      "area_change_fraction": 9.5e-07
+    },
+    {
+      "code": "330900",
+      "area_change_fraction": 1.274e-05
+    },
+    {
+      "code": "340000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "350000",
+      "area_change_fraction": 8.8e-07
+    },
+    {
+      "code": "350900",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "370000",
+      "area_change_fraction": 2.3e-07
+    },
+    {
+      "code": "370500",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "371500",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "410000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "411000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "411200",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "411500",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "420000",
+      "area_change_fraction": 9e-07
+    },
+    {
+      "code": "420100",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "420300",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "420500",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "420600",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "420800",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "420900",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "421000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "421100",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "421200",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "429004",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "429005",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "429006",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "430000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "431200",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "440000",
+      "area_change_fraction": 8.6e-07
+    },
+    {
+      "code": "440600",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "440800",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "440900",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "450000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "451000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "500000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "500107",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "500115",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "500117",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "500151",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "500152",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "500236",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "510000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "510100",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "510300",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "510400",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "510500",
+      "area_change_fraction": 1.3e-07
+    },
+    {
+      "code": "510600",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "510800",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "510900",
+      "area_change_fraction": 6e-08
+    },
+    {
+      "code": "511000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "511100",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "511300",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "511400",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "511600",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "511700",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "511900",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "512000",
+      "area_change_fraction": 6e-08
+    },
+    {
+      "code": "520000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "520400",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "520500",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "520600",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "522600",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "530300",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "532500",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "610000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "610700",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "611000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "620000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "620100",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "620800",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "620900",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "630200",
+      "area_change_fraction": 3.6e-07
+    },
+    {
+      "code": "632200",
+      "area_change_fraction": 1.48e-06
+    },
+    {
+      "code": "632300",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "640000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "640400",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "652700",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "652800",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "652900",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "653100",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "653200",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "654000",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "654200",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "654300",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "659008",
+      "area_change_fraction": 0.0
+    },
+    {
+      "code": "810000",
+      "area_change_fraction": 0.0
+    }
+  ],
+  "source": "https://geo.datav.aliyun.com/areas_v3/bound/",
+  "coordinate_conversion": "iterative approximate GCJ-02 to WGS84",
+  "caution": "Converted boundaries are approximate; visually verify the final national map."
+}
