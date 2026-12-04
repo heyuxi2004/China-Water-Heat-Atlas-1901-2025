@@ -108,7 +108,7 @@ def main() -> None:
     temp = DATA.with_suffix('.json.tmp')
     temp.write_text(json.dumps(stats, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     temp.replace(DATA)
-    report_path = ROOT / 'data/processed/missing_fill_report.json'
+    report_path = ROOT / 'precipitation/output/missing_fill_report.json'
     report_path.write_text(json.dumps({
         'method': 'original monthly grid; grid-center assignment; cosine-latitude area weighting',
         'year_range': [stats['start_year'], stats['end_year']],

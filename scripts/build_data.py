@@ -21,7 +21,7 @@ from typing import Any
 
 DEFAULT_SOURCE = Path(r"D:\China_Pre_1901_2025_from_CRUv4.10")
 DEFAULT_UNRAR = Path(r"C:\Program Files\WinRAR\UnRAR.exe")
-DEFAULT_REPORT = Path(__file__).resolve().parent.parent / "reports" / "source-inspection.json"
+DEFAULT_REPORT = Path(__file__).resolve().parent.parent / "precipitation" / "input" / "source-inspection.json"
 DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "data" / "processed"
 DEFAULT_BOUNDARIES = Path(__file__).resolve().parent.parent / "data" / "boundaries" / "raw-datav"
 PIPELINE_VERSION = "admin-grid-v2"
@@ -615,7 +615,7 @@ def main() -> int:
     build.add_argument("--period-b", type=int, nargs=2, default=[1991, 2020])
     build.add_argument("--min-coverage", type=float, default=0.9)
     build.add_argument("--output", type=Path, default=DEFAULT_OUTPUT / "rainfall_admin.json")
-    build.add_argument("--report", type=Path, default=DEFAULT_OUTPUT / "build_report.json")
+    build.add_argument("--report", type=Path, default=DEFAULT_OUTPUT.parent.parent / "precipitation" / "output" / "build_report.json")
     args = parser.parse_args()
     try:
         if args.command == "prepare-boundaries":

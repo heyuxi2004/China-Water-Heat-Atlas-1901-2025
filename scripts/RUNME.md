@@ -26,7 +26,7 @@
 
 已生成 `data/boundaries/provinces.geojson`、`data/boundaries/subregions.geojson` 和 `data/boundaries/boundary_report.json`；只读核查显示 509 个输出面的几何均有效。台湾省保留省级形状，但此来源没有其下一级文件。`build` 会拒绝无效面；不要直接用 `data/boundaries/raw-datav/` 下的原始文件运行。
 
-默认处理 1901—2025 年，比较 1961—1990 与 1991—2020 两个等长时段。脚本逐年临时解压一个 NC、分块计算、检查格网和单位，输出到 `data/processed/rainfall_admin.json`，另写 `data/processed/build_report.json` 与 `data/processed/status.json`。省市统计采用格网中心归属和按纬度余弦加权；覆盖率指源栅格范围内行政区域采样格网的有效比例，不能代表国界外或栅格范围外岛礁的完整覆盖。
+默认处理 1901—2025 年，比较 1961—1990 与 1991—2020 两个等长时段。脚本逐年临时解压一个 NC、分块计算、检查格网和单位，输出到 `data/processed/rainfall_admin.json`，另写 `precipitation/output/build_report.json` 与 `data/processed/status.json`。省市统计采用格网中心归属和按纬度余弦加权；覆盖率指源栅格范围内行政区域采样格网的有效比例，不能代表国界外或栅格范围外岛礁的完整覆盖。
 
 ## 完整构建命令（已由用户运行）
 
@@ -59,4 +59,5 @@ $map = (Get-Location).Path
 & 'E:\anaconda3\envs\python_gis\python.exe' "$map\scripts\fill_missing_regions.py"
 ```
 
-脚本可从逐年检查点续跑。完成时备份旧结果为 `data/processed/rainfall_admin.before_missing_fill.json`，报告在 `data/processed/missing_fill_report.json`。原始 RAR 不修改。
+脚本可从逐年检查点续跑。完成时备份旧结果为 `data/processed/rainfall_admin.before_missing_fill.json`，报告在 `precipitation/output/missing_fill_report.json`。原始 RAR 不修改。
+

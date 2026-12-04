@@ -79,7 +79,7 @@ def main() -> None:
     parser.add_argument("--precip-source", type=Path, default=Path(r"D:\China_Pre_1901_2025_from_CRUv4.10"))
     parser.add_argument("--unrar", type=Path, default=Path(r"C:\Program Files\WinRAR\UnRAR.exe"))
     parser.add_argument("--scratch", type=Path, default=Path(tempfile.gettempdir()))
-    parser.add_argument("--output", type=Path, default=ROOT / "reports" / "temperature-inspection.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "temperature" / "output" / "temperature-inspection.json")
     args = parser.parse_args()
     source, precip_source = args.source.resolve(), args.precip_source.resolve()
     unrar, scratch, output = args.unrar.resolve(), args.scratch.resolve(), args.output.resolve()

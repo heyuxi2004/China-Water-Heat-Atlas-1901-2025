@@ -1,5 +1,9 @@
 # 审查截图与中间报告，不随网页发布
 reports/
+precipitation/input/*.json
+precipitation/output/*.json
+temperature/input/*.json
+temperature/output/*.json
 data/processed/checkpoints/
 scripts/__pycache__/
 *.pyc

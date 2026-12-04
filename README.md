@@ -20,7 +20,7 @@ $map = (Get-Location).Path
 & python "$map\scripts\build_data.py" build --provinces "$map\data\boundaries\provinces.geojson" --subregions "$map\data\boundaries\subregions.geojson"
 ```
 
-默认逐年处理 1901—2025，年度检查点位于 `data/processed/checkpoints/`。成功后写入 `data/processed/rainfall_admin.json`、`build_report.json` 和 `status.json`。原始年度 RAR 不随网页发布。
+默认逐年处理 1901—2025，年度检查点位于 `data/processed/checkpoints/`。成功后写入 `data/processed/rainfall_admin.json`、`precipitation/output/build_report.json` 和 `status.json`。原始年度 RAR 不随网页发布。
 
 ## 打开网页与公网发布
 
@@ -39,3 +39,4 @@ $map = (Get-Location).Path
 
 1. 发布后使用无痕窗口复核网页及手机触控。
 2. 课程作业 Issue 由作者另行提交。
+

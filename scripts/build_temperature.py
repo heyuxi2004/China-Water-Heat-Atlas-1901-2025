@@ -247,7 +247,7 @@ def main() -> int:
     parser.add_argument("--start-year", type=int, default=1901)
     parser.add_argument("--end-year", type=int, default=2025)
     parser.add_argument("--output", type=Path, default=ROOT / "data" / "processed" / "temperature_admin.json")
-    parser.add_argument("--report", type=Path, default=ROOT / "reports" / "temperature-build-report.json")
+    parser.add_argument("--report", type=Path, default=ROOT / "temperature" / "output" / "temperature-build-report.json")
     args = parser.parse_args()
     try:
         build(args)
