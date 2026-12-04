@@ -29,6 +29,8 @@
 @media(max-width:760px){.map-bottom #sea-inset-svg{width:clamp(88px,24vw,110px);margin-right:8px}}
 .result-quality-note{font-size:.73rem;line-height:1.6;color:var(--ink-soft);margin:10px 0 0}
 .trend-chart,.detail .trend-chart{height:190px}
+.direct-atlas .cover{display:none!important}.direct-atlas .atlas[hidden]{display:block!important}
+#scs-features .sea-inset-land path{fill:#dce9df;stroke:#83a19d;stroke-width:1;vector-effect:non-scaling-stroke}
 
 .cover-choices{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.cover-choices .enter-button{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;text-decoration:none;min-width:170px}.cover-choices .enter-button:nth-child(2){background:transparent;border:1px solid #d7e7de;color:#f7fbf8}.header-links a[aria-current="page"]{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:760px){.cover-choices{align-items:stretch}.cover-choices .enter-button{min-width:0;flex:1 1 145px}.site-header{flex-wrap:wrap;gap:6px 12px;padding:10px 0}.header-links{gap:10px;flex-wrap:wrap}.header-links a,.header-links button{font-size:.7rem}}

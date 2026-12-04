@@ -33,6 +33,17 @@
     mapProvince:null, selected:null, hovered:null, mapYear:FALLBACK_END_YEAR, transform:null, photoMeta:new Map(),
     query:{province:'',child:'',year:''}, tier:'province', page:0};
   const photoCache = new Map();
+  const prefetchedPhotos = new Map();
+  function prefetchPhotos(features) {
+    for (const feature of features) {
+      const code=String(feature.properties.code), photo=state.photoMeta.get(code);
+      if (!photo?.file || prefetchedPhotos.has(code)) continue;
+      const img=new Image();
+      img.decoding='async';
+      img.src=photo.file;
+      prefetchedPhotos.set(code,img);
+    }
+  }
   let hoverTimer = null;
 
   function svg(name, attrs={}) { const node=document.createElementNS(NS,name); for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,String(value)); return node; }
@@ -106,7 +117,27 @@
   function drawGraticule(t) {const group=$('graticule');clear(group);if(state.mapProvince) return;for(const lon of [80,90,100,110,120,130]){let d='';for(let lat=18;lat<=54;lat+=2){const [x,y]=mapPoint(lon,lat,t);d+=`${lat===18?'M':'L'}${x.toFixed(1)},${y.toFixed(1)}`;}group.append(svg('path',{d}));}for(const lat of [20,30,40,50]){let d='';for(let lon=75;lon<=134;lon+=2){const [x,y]=mapPoint(lon,lat,t);d+=`${lon===75?'M':'L'}${x.toFixed(1)},${y.toFixed(1)}`;}group.append(svg('path',{d}));}}
   function drawScale(t) {const group=$('map-scale');clear(group);const km=state.mapProvince?100:500;const width=Math.max(24,km*t.scale/6371);group.append(svg('path',{d:`M55,637 L55,646 L${(55+width).toFixed(1)},646 L${(55+width).toFixed(1)},637`}));const label=svg('text',{x:55,y:631});label.textContent=`${km} km`;group.append(label);}
   function drawSouthSea(t) {const group=$('south-sea-main');clear(group);if(state.mapProvince||!state.sea)return;group.append(svg('path',{d:pathGeometry(state.sea.geometry,t),class:'sea-boundary','fill-rule':'evenodd'}));for(const feature of state.provinces){const polygons=feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates;const islands=polygons.filter(polygon=>polygon[0].every(point=>point[1]<18));if(islands.length)group.append(svg('path',{d:pathGeometry({type:'MultiPolygon',coordinates:islands},t),class:'sea-islands','fill-rule':'evenodd'}));}const [x,y]=mapPoint(113.5,17.5,t);const label=svg('text',{x:x.toFixed(1),y:y.toFixed(1)});label.textContent='南海诸岛';group.append(label);}
-  function drawSea() {const group=$('scs-features');clear(group);$('sea-inset-svg').style.display=state.mapProvince?'none':'';if(!state.sea) return;let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;pointEach(state.sea.geometry,([x,y])=>{minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)});const s=Math.min(185/(maxX-minX),145/(maxY-minY));const point=(lon,lat)=>[805+(lon-minX)*s,645-(lat-minY)*s];group.append(svg('path',{d:pathGeometry(state.sea.geometry,null,point),'fill-rule':'evenodd'}));for(const f of state.provinces){const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;const south=polys.filter(p=>p[0].every(p=>p[1]<18));if(south.length)group.append(svg('path',{d:pathGeometry({type:'MultiPolygon',coordinates:south},null,point),'fill-rule':'evenodd'}));}}
+  function drawSea() {
+    const group=$('scs-features');clear(group);
+    $('sea-inset-svg').style.display=state.mapProvince?'none':'';
+    if(!state.sea)return;
+    let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+    pointEach(state.sea.geometry,([x,y])=>{minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)});
+    const s=Math.min(185/(maxX-minX),145/(maxY-minY));
+    const point=(lon,lat)=>[805+(lon-minX)*s,645-(lat-minY)*s];
+    group.append(svg('path',{d:pathGeometry(state.sea.geometry,null,point),'fill-rule':'evenodd'}));
+    const clip=svg('clipPath',{id:'sea-land-clip'});
+    clip.append(svg('rect',{x:793,y:497,width:214,height:162}));
+    group.append(clip);
+    const land=svg('g',{'clip-path':'url(#sea-land-clip)',class:'sea-inset-land'});
+    for(const f of state.provinces){
+      let visible=false;
+      pointEach(f.geometry,([lon,lat])=>{if(lon>=minX&&lon<=maxX&&lat>=18&&lat<=25)visible=true;});
+      if(visible)land.append(svg('path',{d:pathGeometry(f.geometry,null,point),'fill-rule':'evenodd'}));
+    }
+    group.append(land);
+    for(const f of state.provinces){const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;const south=polys.filter(p=>p[0].every(p=>p[1]<18));if(south.length)group.append(svg('path',{d:pathGeometry({type:'MultiPolygon',coordinates:south},null,point),'fill-rule':'evenodd'}));}
+  }
   function drawRequiredLabels(t) {if(state.mapProvince)return;const labels=$('map-labels');for(const [name,lon,lat,dx,dy] of [['香港',114.17,22.30,8,-5],['澳门',113.55,22.20,-8,14],['钓鱼岛',123+28.4/60,25+44.6/60,12,-11],['赤尾屿',124+33.5/60,25+55.3/60,12,16]]){const [x,y]=mapPoint(lon,lat,t);const dot=svg('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:2.5,class:'required-island-dot'});labels.append(dot);const label=svg('text',{x:(x+dx).toFixed(1),y:(y+dy).toFixed(1),'text-anchor':dx<0?'end':'start',class:'required-map-label'});label.textContent=name;labels.append(label);}}
   function showTooltip(event,feature,level) {const name=feature.properties.name,code=String(feature.properties.code);const latest=annual(level==='province'?state.dataProvince.get(code):state.dataChild.get(code),state.latest);const tooltip=$('map-tooltip');clear(tooltip);tooltip.append(node('strong',name));tooltip.append(node('div',`${state.latest} 年：${number(latest.value)}`));if(state.mapYear!==state.latest){const selected=annual(regionRecord(code),state.mapYear);tooltip.append(node('small',`${state.mapYear} 年：${number(selected.value)}`));}const quality=qualityNote(latest,level==='province');if(quality)tooltip.append(node('small',quality));tooltip.hidden=false;const area=$('map-wrap').getBoundingClientRect();tooltip.style.left=`${Math.min(Math.max(event.clientX-area.left+13,8),area.width-205)}px`;tooltip.style.top=`${Math.min(Math.max(event.clientY-area.top+13,8),area.height-105)}px`;}
   function paintFeature(path) {const active=path.dataset.code===state.hovered||path.dataset.code===state.selected;path.setAttribute('fill',active&&path.dataset.photoReady==='true'?`url(#map-photo-${path.dataset.code})`:path.dataset.baseFill);}
@@ -121,7 +152,7 @@
     state.query={province:provinceSelect.value,child:childSelect.value,year:''};state.page=0;
     renderMap();renderDetail();renderResults();});path.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();path.click();}});}
   function mainFeature(feature) {const geometry=feature.geometry;const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;const north=polygons.filter(p=>p[0].some(point=>point[1]>=18));return north.length?{...feature,geometry:{type:'MultiPolygon',coordinates:north}}:feature;}
-  function renderMap() {if(!state.provinces.length)return;resetCamera();hideTooltip();const child=state.mapProvince?state.subregions.filter(f=>String(f.properties.parent_code)===state.mapProvince):null;const original=child?.length?child:state.mapProvince?[sourceFeature(state.provinceByCode,state.mapProvince)].filter(Boolean):state.provinces;const features=original.map(mainFeature);const level=child?.length?'child':'province';const mobile=window.matchMedia('(max-width:760px)').matches;const t=fit(features,state.mapProvince?{x:35,y:25,w:730,h:555}:{x:20,y:20,w:750,h:570});state.transform=t;const mapSvg=$('map-svg');mapSvg.setAttribute('viewBox','0 0 800 700');$('scs-inset').removeAttribute('transform');$('map-scale').removeAttribute('transform');const group=$('map-features'),labels=$('map-labels');clear(group);clear(labels);clear($('map-photo-defs'));drawGraticule(t);drawSouthSea(t);drawScale(t);drawSea();drawRequiredLabels(t);for(const feature of features){const code=String(feature.properties.code);const value=annual(level==='province'?state.dataProvince.get(code):state.dataChild.get(code),state.mapYear).value;const path=svg('path',{d:pathGeometry(feature.geometry,t),'fill-rule':'evenodd',fill:color(value)});if(code===state.selected)path.classList.add('is-selected');bindFeature(path,feature,level);group.append(path);if(code===state.selected)loadMapPhoto(path,code);if(level==='province'){const [lon,lat]=boundsCenter(feature.geometry);const [x,y]=mapPoint(lon,lat,t);if((feature.properties.name.length<6&&feature.geometry.coordinates.length>1)||code==='710000'){const label=svg('text',{x:x.toFixed(1),y:y.toFixed(1),'text-anchor':'middle'});label.textContent=feature.properties.name.replace(/(省|自治区|特别行政区)$/,'');labels.append(label);}}}if(!state.mapProvince){const [x,y]=mapPoint(121.53,25.03,t);const label=svg('text',{x:x.toFixed(1),y:y.toFixed(1),'text-anchor':'middle'});label.textContent='台北';labels.append(label);} $('back-map').hidden=!state.mapProvince;$('map-title').textContent=state.mapProvince?`${sourceFeature(state.provinceByCode,state.mapProvince)?.properties.name} · ${child?.length?'下一级区域':'省级资料（下一级边界暂缺）'}`:'全国降水分布';$('map-subtitle').textContent=`${state.mapYear} 年 · ${level==='province'?'省域':'地区'}平均年降水量`;}
+  function renderMap() {if(!state.provinces.length)return;resetCamera();hideTooltip();const child=state.mapProvince?state.subregions.filter(f=>String(f.properties.parent_code)===state.mapProvince):null;const original=child?.length?child:state.mapProvince?[sourceFeature(state.provinceByCode,state.mapProvince)].filter(Boolean):state.provinces;const features=original.map(mainFeature);prefetchPhotos(original);const level=child?.length?'child':'province';const mobile=window.matchMedia('(max-width:760px)').matches;const t=fit(features,state.mapProvince?{x:35,y:25,w:730,h:555}:{x:20,y:20,w:750,h:570});state.transform=t;const mapSvg=$('map-svg');mapSvg.setAttribute('viewBox','0 0 800 700');$('scs-inset').removeAttribute('transform');$('map-scale').removeAttribute('transform');const group=$('map-features'),labels=$('map-labels');clear(group);clear(labels);clear($('map-photo-defs'));drawGraticule(t);drawSouthSea(t);drawScale(t);drawSea();drawRequiredLabels(t);for(const feature of features){const code=String(feature.properties.code);const value=annual(level==='province'?state.dataProvince.get(code):state.dataChild.get(code),state.mapYear).value;const path=svg('path',{d:pathGeometry(feature.geometry,t),'fill-rule':'evenodd',fill:color(value)});if(code===state.selected)path.classList.add('is-selected');bindFeature(path,feature,level);group.append(path);if(code===state.selected)loadMapPhoto(path,code);if(level==='province'){const [lon,lat]=boundsCenter(feature.geometry);const [x,y]=mapPoint(lon,lat,t);if((feature.properties.name.length<6&&feature.geometry.coordinates.length>1)||code==='710000'){const label=svg('text',{x:x.toFixed(1),y:y.toFixed(1),'text-anchor':'middle'});label.textContent=feature.properties.name.replace(/(省|自治区|特别行政区)$/,'');labels.append(label);}}}if(!state.mapProvince){const [x,y]=mapPoint(121.53,25.03,t);const label=svg('text',{x:x.toFixed(1),y:y.toFixed(1),'text-anchor':'middle'});label.textContent='台北';labels.append(label);} $('back-map').hidden=!state.mapProvince;$('map-title').textContent=state.mapProvince?`${sourceFeature(state.provinceByCode,state.mapProvince)?.properties.name} · ${child?.length?'下一级区域':'省级资料（下一级边界暂缺）'}`:'全国降水分布';$('map-subtitle').textContent=`${state.mapYear} 年 · ${level==='province'?'省域':'地区'}平均年降水量`;}
 
   async function getPhoto(code) {if(photoCache.has(code))return photoCache.get(code);const local=state.photoMeta.get(code);if(!local)return null;const photo={url:local.file,title:local.title,city:local.city,landmark:local.landmark,page:local.source,artist:local.artist,license:local.license,licenseUrl:local.license_url};photoCache.set(code,photo);return photo;}
   async function showDetailPhoto(code) {const area=$('detail-photo'),caption=$('photo-caption');area.querySelector('img')?.remove();const fallback=area.querySelector('.photo-fallback');fallback.hidden=false;fallback.textContent='正在载入景点照片…';clear(caption);const photo=await getPhoto(String(code));if(state.selected!==code)return;if(!photo){fallback.textContent='该地区景点照片正在补充';return;}fallback.hidden=true;const img=node('img');img.alt=`${photo.city} · ${photo.landmark}`;img.src=photo.url;img.onerror=()=>{img.remove();fallback.hidden=false;fallback.textContent='景点照片暂不可用';clear(caption);};area.prepend(img);caption.append(node('span',`${photo.city} · ${photo.landmark}`));}
@@ -191,11 +222,12 @@
   function endPan(event){if(!panStart||event.pointerId!==panStart.id)return;if(panStart.moved)suppressMapClickUntil=performance.now()+300;if(mapCanvas.hasPointerCapture(event.pointerId))mapCanvas.releasePointerCapture(event.pointerId);panStart=null;}
   mapCanvas.addEventListener('pointerup',endPan);mapCanvas.addEventListener('pointercancel',endPan);
   $('enter-button').addEventListener('click',()=>{$('cover').hidden=true;$('atlas').hidden=false;window.scrollTo(0,0);});
-  $('cover-back').addEventListener('click',()=>{$('atlas').hidden=true;$('cover').hidden=false;window.scrollTo(0,0);});
+  $('cover-back').addEventListener('click',()=>{document.documentElement.classList.remove('direct-atlas');$('atlas').hidden=true;$('cover').hidden=false;history.replaceState(null,'',location.pathname);window.scrollTo(0,0);});
   if(location.hash==='#atlas'){$('cover').hidden=true;$('atlas').hidden=false;}
   $('back-map').addEventListener('click',()=>{state.mapProvince=null;state.selected=null;renderMap();renderDetail();});
   window.addEventListener('resize',()=>renderMap());
   load();
 })();
+
 
 
