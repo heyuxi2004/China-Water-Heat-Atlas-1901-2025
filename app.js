@@ -192,6 +192,7 @@
   mapCanvas.addEventListener('pointerup',endPan);mapCanvas.addEventListener('pointercancel',endPan);
   $('enter-button').addEventListener('click',()=>{$('cover').hidden=true;$('atlas').hidden=false;window.scrollTo(0,0);});
   $('cover-back').addEventListener('click',()=>{$('atlas').hidden=true;$('cover').hidden=false;window.scrollTo(0,0);});
+  if(location.hash==='#atlas'){$('cover').hidden=true;$('atlas').hidden=false;}
   $('back-map').addEventListener('click',()=>{state.mapProvince=null;state.selected=null;renderMap();renderDetail();});
   window.addEventListener('resize',()=>renderMap());
   load();
