@@ -1,0 +1,307 @@
+{
+  "150000": {
+    "climate": "温带大陆性气候为主；东部季风影响较强",
+    "thermal": "温带；东北部有寒温带背景",
+    "moisture": "东部较湿，向西过渡为半干旱、干旱",
+    "vegetation": "东北森林—中部草原—西部荒漠的地带性序列"
+  },
+  "150100": {
+    "climate": "温带大陆性气候",
+    "thermal": "中温带",
+    "moisture": "半干旱",
+    "reference": {
+      "title": "基于遥感生态指数的中国北方典型森林城市生态质量评价[J]. DOI: 10.12356/j.2096-8884.2022-0017",
+      "url": "https://doi.org/10.12356/j.2096-8884.2022-0017"
+    },
+    "description": "研究将呼和浩特列为中温带大陆性、半干旱背景。"
+  },
+  "220500": {
+    "climate": "温带季风气候",
+    "thermal": "温带（山地热量分异）",
+    "moisture": "湿润—半湿润为主，局部半干旱",
+    "vegetation": "温带针阔叶混交林—落叶阔叶林过渡；山地垂直分异",
+    "reference": {
+      "title": "通化市地方志编纂委员会办公室. 通化市志（1986—2005）：气候区划[志/OL]",
+      "url": "https://www.tonghua.gov.cn/dfz/fztd/202204/t20220424_605831.html"
+    },
+    "description": "通化市志按热量和水分细分六类气候区，既有温暖湿润区，也有冷凉半湿润及局部半干旱区。"
+  },
+  "230000": {
+    "vegetation": "中温带针阔叶混交林带；北部寒温带针叶林带"
+  },
+  "330400": {
+    "climate": "亚热带季风气候",
+    "thermal": "亚热带",
+    "moisture": "湿润型背景",
+    "reference": {
+      "title": "中国天气网. 嘉兴气候背景分析[EB/OL]",
+      "url": "https://www.weather.com.cn/cityintro/101210301.shtml"
+    },
+    "description": "嘉兴处于北亚热带南缘、东亚季风区。"
+  },
+  "340000": {
+    "moisture": "淮河以北半湿润，以南湿润"
+  },
+  "411200": {
+    "climate": "温带季风气候为主；熊耳山以南兼有亚热带类型",
+    "thermal": "暖温带为主；南部局地亚热带",
+    "moisture": "主体半干旱背景，南部有差异",
+    "vegetation": "暖温带森林—草原过渡；南部亚热带森林地带",
+    "ecologicalContext": "主体地区水分限制较明显，山地与南北热量差异增加自然带的过渡性"
+  },
+  "510000": {
+    "climate": "东部亚热带季风气候；西部高原山地气候",
+    "thermal": "亚热带；西部高原垂直地带",
+    "moisture": "东部湿润；西部随地形和海拔分异",
+    "vegetation": "东部亚热带常绿阔叶林带；西部山地森林—草甸垂直带谱",
+    "ecologicalContext": "盆地与高原的热量、水分差异，形成水平地带性与山地垂直地带性的组合"
+  },
+  "510400": {
+    "climate": "亚热带季风气候（山地垂直分异）",
+    "thermal": "亚热带基带；山地垂直地带",
+    "moisture": "亚湿润，旱雨季分明",
+    "vegetation": "亚热带森林基带及山地垂直自然带谱",
+    "ecologicalContext": "干热河谷与高山的水热差异，使地带性受海拔和地形明显调节",
+    "reference": {
+      "title": "中国天气网. 攀枝花气候背景分析[EB/OL]",
+      "url": "https://www.weather.com.cn/cityintro/101270201.shtml"
+    },
+    "description": "攀枝花以南亚热带为基带，属亚湿润背景，具有岛状式立体气候。"
+  },
+  "513200": {
+    "climate": "高原山地气候；东南部山地季风气候",
+    "thermal": "高原温凉地带；东南峡谷亚热带至高寒垂直地带",
+    "moisture": "西北偏干，东部及高山峡谷湿度分异",
+    "vegetation": "高寒草原—草甸；山地森林垂直自然带谱",
+    "ecologicalContext": "高原与峡谷地形共同改变热量和水分供给，自然带垂直更替显著"
+  },
+  "513400": {
+    "climate": "亚热带季风气候（山地垂直分异）",
+    "thermal": "亚热带基带；山地垂直分异",
+    "moisture": "季风湿润背景，干湿季明显",
+    "vegetation": "亚热带森林基带及山地垂直自然带谱",
+    "zonality": "山地垂直地带性",
+    "reference": {
+      "title": "四川省人民政府驻沈阳办事处. 凉山州[EB/OL]",
+      "url": "https://www.sczsb.org.cn/sichuanditu/1188.html"
+    },
+    "description": "凉山属亚热带季风背景，海拔高差大，干湿季节明显。"
+  },
+  "530000": {
+    "climate": "低纬高原季风气候为主；南部热带及西北高寒类型",
+    "thermal": "热带—亚热带；西北山地垂直地带",
+    "moisture": "季风湿润背景，干湿季明显；干热河谷有差异",
+    "vegetation": "热带季雨林、亚热带常绿阔叶林及高山垂直自然带谱",
+    "ecologicalContext": "纬度、海拔与季风共同形成从热带河谷到高寒山地的水热梯度"
+  },
+  "530700": {
+    "climate": "低纬高原山地季风气候",
+    "thermal": "亚热带—温带的山地垂直地带",
+    "moisture": "半湿润，干湿季分明",
+    "vegetation": "亚热带森林基带及山地垂直自然带谱",
+    "zonality": "垂直地带性显著",
+    "reference": {
+      "title": "丽江市气象局. 防灾减灾知识宣传（丽江融媒体转载）[EB/OL]. 2022",
+      "url": "https://www.lijiang.cn/news/other/article/91288.html"
+    },
+    "description": "丽江气象局介绍全市半湿润低纬高原山地季风气候，山地从亚热带到寒温带有垂直差异。"
+  },
+  "530800": {
+    "thermal": "热带、亚热带及温带的山地垂直地带",
+    "vegetation": "热带季雨林、亚热带常绿阔叶林及山地垂直自然带谱",
+    "zonality": "垂直地带性显著"
+  },
+  "530900": {
+    "climate": "低纬高原山地季风气候",
+    "thermal": "低纬山地垂直地带",
+    "moisture": "季风湿润背景，干湿季明显",
+    "vegetation": "低纬山地森林垂直自然带谱",
+    "ecologicalContext": "季风调节干湿季节，海拔使热量与自然带发生垂直更替",
+    "zonality": "垂直地带性显著",
+    "reference": {
+      "title": "临沧市人民政府办公室. 地理环境[EB/OL]. 2026",
+      "url": "https://lincang.gov.cn/dlhj.html"
+    },
+    "description": "临沧为低纬高原山地季风气候，海拔差异明显，干湿季分明。"
+  },
+  "532500": {
+    "climate": "低纬亚热带高原季风气候为主",
+    "thermal": "亚热带为主；低谷与高山热量分异",
+    "moisture": "湿润季风背景，垂直差异明显",
+    "vegetation": "亚热带森林基带及低纬山地垂直自然带谱",
+    "ecologicalContext": "大气环流与海拔高差共同形成高原立体水热条件",
+    "reference": {
+      "title": "红河州人民政府办公室. 红河州养殖水域滩涂规划：自然背景[EB/OL]. 2020",
+      "url": "https://www.hh.gov.cn/info/10831/888232.htm"
+    },
+    "description": "红河州主要为低纬度亚热带高原型湿润季风气候，复杂地形形成多样立体气候。"
+  },
+  "532800": {
+    "climate": "热带季风气候",
+    "thermal": "热带",
+    "moisture": "湿润型背景",
+    "reference": {
+      "title": "中共云南省委宣传部. 有一种叫云南的生活：西双版纳气候[EB/OL]. 2026",
+      "url": "https://www.ynxc.gov.cn/html/2026/whxdjjlb_0604/3034476.html"
+    },
+    "description": "西双版纳气候为热带季风型，热量充足。"
+  },
+  "532900": {
+    "climate": "低纬高原季风气候",
+    "thermal": "低纬高原垂直地带",
+    "moisture": "季风背景，干湿季分明",
+    "vegetation": "低纬山地森林垂直自然带谱",
+    "ecologicalContext": "高原海拔与西南季风共同影响热量及季节性水分供给",
+    "zonality": "垂直地带性显著",
+    "reference": {
+      "title": "云南省人大常委会. 一起来有风的地方，邂逅大理的风花雪月[EB/OL]. 2023",
+      "url": "https://www.ynrd.gov.cn/html/2023/daibiaofengcai_0621/22925.html"
+    },
+    "description": "大理州属低纬高原季风气候，立体气候和干湿季节变化显著。"
+  },
+  "533400": {
+    "climate": "高原山地季风气候",
+    "thermal": "亚热带河谷—温带、寒温带山地的垂直地带",
+    "moisture": "山地季风背景，干湿季分明",
+    "vegetation": "河谷森林—山地森林—高寒草甸的垂直自然带谱",
+    "ecologicalContext": "河谷与高山的海拔差异形成显著的热量梯度，季风调节干湿季节",
+    "zonality": "垂直地带性显著",
+    "reference": {
+      "title": "迪庆藏族自治州人民政府. 区位及面积：气候水文[EB/OL]",
+      "url": "https://www.diqing.gov.cn/dqgk/qwjmj.html"
+    },
+    "description": "迪庆河谷为北亚热带季风背景，高山区为温带、寒温带季风背景，自然条件呈垂直分布。"
+  },
+  "540000": {
+    "climate": "高原山地气候为主；东南低谷兼有热带、亚热带季风类型",
+    "thermal": "青藏高原区；东南低谷热带、亚热带垂直地带",
+    "moisture": "东南湿润，向高原内部逐渐变干",
+    "vegetation": "高寒草原、草甸、荒漠；东南低谷森林及山地垂直带谱",
+    "ecologicalContext": "高原热量限制与东南季风水汽梯度相叠加，低谷与高山自然带差异显著"
+  },
+  "540100": {
+    "climate": "高原山地气候（高原温带季风型）",
+    "thermal": "青藏高原区",
+    "moisture": "半干旱",
+    "vegetation": "高原草原—草甸及山地垂直自然带谱",
+    "reference": {
+      "title": "中国天气网. 关于拉萨：自然与气候[EB/OL]",
+      "url": "https://www.weather.com.cn/xizang/gywm/07/655317.shtml"
+    },
+    "description": "拉萨市为高原温带半干旱季风气候区。"
+  },
+  "540400": {
+    "climate": "高原温带季风气候；东南低谷热带、亚热带山地季风气候",
+    "thermal": "青藏高原区；东南低谷热带、亚热带垂直地带",
+    "moisture": "湿润—半湿润",
+    "vegetation": "东南低谷季雨林、常绿阔叶林及山地森林—高寒草甸垂直带谱",
+    "ecologicalContext": "印度洋水汽沿峡谷深入，海拔与季风共同形成林芝显著的垂直自然带"
+  },
+  "540600": {
+    "climate": "高原山地气候（高原亚寒带型）",
+    "thermal": "青藏高原区",
+    "moisture": "高寒偏干，水分由东南向西北递减",
+    "vegetation": "高寒草甸—高寒草原—高寒荒漠的水平与垂直带谱",
+    "reference": {
+      "title": "中国天气网. 那曲气候背景分析[EB/OL]",
+      "url": "https://www.weather.com.cn/cityintro/101140601.shtml"
+    },
+    "description": "那曲属高原亚寒带型，热量不足，降水自东南向西北减少。"
+  },
+  "610000": {
+    "moisture": "南部湿润—中部半湿润—北部半干旱",
+    "vegetation": "南部常绿阔叶林—中部落叶阔叶林—北部森林草原过渡带"
+  },
+  "620000": {
+    "climate": "亚热带季风、温带季风、温带大陆性及高原高寒类型",
+    "thermal": "亚热带、温带与青藏高原区",
+    "moisture": "湿润、半湿润、半干旱、干旱均有分布",
+    "vegetation": "东南森林、西北草原—荒漠及南部高寒山地带谱",
+    "ecologicalContext": "季风、水分的内陆递减与高原海拔变化共同塑造多类自然地带",
+    "reference": {
+      "title": "甘肃省气象部门. 甘肃的主要气象灾害：气候概况[EB/OL]",
+      "url": "https://gs.weather.com.cn/zt/tqzt/691364.shtml"
+    },
+    "description": "甘肃具有亚热带、暖温带、中温带、高寒等类型，包含湿润至干旱的多种水分背景。"
+  },
+  "620100": {
+    "climate": "温带大陆性气候（季风过渡背景）",
+    "thermal": "中温带",
+    "moisture": "半干旱为主",
+    "reference": {
+      "title": "中国天气网. 兰州气候背景分析[EB/OL]",
+      "url": "https://www.weather.com.cn/cityintro/101160101.shtml"
+    },
+    "description": "兰州位于季风与非季风区之间的过渡地带，以温带半干旱为主要气候背景。"
+  },
+  "620400": {
+    "climate": "温带大陆性气候",
+    "thermal": "中温带",
+    "moisture": "半干旱—干旱",
+    "reference": {
+      "title": "白银市人民政府. 白银市情简介[EB/OL]",
+      "url": "https://mail.bypc.gov.cn/zjby/bygl/byjj/art/2022/art_7d889fc9f1f94858b0af2bfb29135c6e.html"
+    },
+    "description": "白银位于中温带半干旱向干旱的过渡地带。"
+  },
+  "620500": {
+    "climate": "大陆性暖温带半湿润气候",
+    "thermal": "暖温带",
+    "moisture": "半湿润",
+    "vegetation": "暖温带落叶阔叶林—森林草原过渡带",
+    "ecologicalContext": "温带热量与半湿润水分条件共同形成森林和草原之间的地带性过渡",
+    "reference": {
+      "title": "天水市文化和旅游局. 天水文化旅游：自然背景[EB/OL]. 2024",
+      "url": "https://www.tianshui.gov.cn/wlj/2024nian7yuetianshuishiwenhualvyouzhongdianerweima.pdf#page=7"
+    },
+    "description": "天水地跨长江、黄河流域，为大陆性暖温带半湿润气候。"
+  },
+  "620800": {
+    "climate": "温带大陆性气候",
+    "thermal": "温带",
+    "moisture": "半干旱—半湿润",
+    "reference": {
+      "title": "平凉市人民政府. 自然地理[EB/OL]",
+      "url": "https://www.pingliang.gov.cn/zjpl/zrdl/art/2022/art_02efb171e3a84709b3c2331eaad95f41.html"
+    },
+    "description": "平凉属半干旱、半湿润大陆性气候，省内区划称泾渭河冷温带亚湿润区。"
+  },
+  "620900": {
+    "climate": "温带大陆性气候；南部高原山地气候",
+    "thermal": "温带；南部山地高寒垂直地带",
+    "moisture": "走廊干旱，南部山地高寒半干旱",
+    "vegetation": "温带荒漠基带及山地草原—草甸—冰雪垂直带谱",
+    "ecologicalContext": "河西走廊水分限制突出，南部山地海拔升高使热量递减并增加水分供给",
+    "reference": {
+      "title": "甘肃政务服务网. 酒泉市：市州概况[EB/OL]. 2023",
+      "url": "https://zwfw.gansu.gov.cn/jiuquan/tsfw/zsyzfwzq/szgk/art/2023/art_c82e9075a0f445a59649a9b8f824ea3b.html"
+    },
+    "description": "酒泉走廊地区为温带干旱气候，南部山地为高寒半干旱气候。"
+  },
+  "630000": {
+    "moisture": "东部较湿，西部干旱；高原干湿差异显著"
+  },
+  "640000": {
+    "moisture": "干旱、半干旱为主，南部较湿",
+    "vegetation": "温带荒漠—草原及南部森林草原过渡带"
+  },
+  "654000": {
+    "climate": "温带大陆性气候；高山气候",
+    "thermal": "温带；山地垂直分异",
+    "moisture": "大陆性半干旱背景，河谷与山地存在湿度差异",
+    "vegetation": "温带草原基带及山地森林—草甸—冰雪垂直带谱",
+    "ecologicalContext": "西风水汽与山地抬升作用使伊犁河谷形成干旱内陆中的相对湿润地区",
+    "reference": {
+      "title": "伊犁州气象局. 伊犁州气象局简介：气候背景[EB/OL]",
+      "url": "https://www.weather.com.cn/xinjiang/gywm/101131001.shtml"
+    },
+    "description": "伊犁横跨温带大陆性与高山气候类型，河谷相对温和湿润，山地垂直差异明显。"
+  },
+  "710000": {
+    "climate": "北部亚热带季风气候；南部热带季风气候",
+    "thermal": "亚热带／热带",
+    "moisture": "季风湿润背景",
+    "vegetation": "亚热带常绿阔叶林—热带季雨林地带；山地垂直分异",
+    "ecologicalContext": "南北热量差异与季风水分共同影响森林的地带性，山地叠加垂直变化"
+  }
+}

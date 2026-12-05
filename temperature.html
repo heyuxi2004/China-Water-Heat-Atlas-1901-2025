@@ -20,7 +20,7 @@
       <p class="eyebrow light">AN ATLAS OF WATER AND HEAT IN CHINA</p>
       <h1 id="cover-title">山河<span>水热</span></h1>
       <p class="cover-lead">同一片山河，记录雨水，也记录冷暖。<br>选择一种视角，走近 1901—2025 年的中国气候。</p>
-      <div class="cover-choices"><a class="enter-button" href="./index.html#atlas">探索降水 <span aria-hidden="true">↗</span></a><button class="enter-button" id="enter-button" type="button">探索气温 <span aria-hidden="true">↗</span></button></div>
+      <div class="cover-choices"><a class="enter-button" href="./index.html#atlas">探索降水 <span aria-hidden="true">↗</span></a><button class="enter-button" id="enter-button" type="button">探索气温 <span aria-hidden="true">↗</span></button><a class="enter-button" href="./climate.html#atlas">水热综合 <span aria-hidden="true">↗</span></a></div>
       <p class="cover-note">基于真实资料绘制，逐年记录中国气温。</p>
     </div>
     <div class="cover-orbit" aria-hidden="true"><i></i><i></i><i></i><span>1901<br>—<br>2025</span></div>
@@ -29,8 +29,8 @@
 
   <main class="atlas" id="atlas" hidden>
     <header class="site-header">
-      <div class="brand"><span class="brand-icon">温</span><div><strong>山河冷暖</strong><small>中国气温时空图集</small></div></div>
-      <nav class="header-links" aria-label="页面导航"><button type="button" id="cover-back">封面</button><a href="#methods">数据与方法</a><a href="./index.html#atlas">降水</a><a href="./temperature.html#atlas" aria-current="page">气温</a></nav>
+      <div class="brand"><span class="brand-icon">温</span><div><strong>山河水热</strong><small>中国气温时空图集</small></div></div>
+      <nav class="header-links" aria-label="页面导航"><button type="button" id="cover-back">封面</button><a href="#methods">数据与方法</a><a href="./index.html#atlas">降水</a><a href="./temperature.html#atlas" aria-current="page">气温</a><a href="./climate.html#atlas">水热综合</a></nav>
       <span class="header-year" id="header-year">1901—2025</span>
     </header>
 
@@ -44,7 +44,7 @@
         <div class="panel-heading"><h3 id="controls-title">筛选气温资料</h3><p></p></div>
         <form id="query-form">
           <label for="province-select">省级地区</label><select id="province-select"><option value="">全部地区</option></select>
-          <label for="subregion-select">下一级地区</label><select id="subregion-select" disabled><option value="">不限下一级</option></select>
+          <label for="subregion-select">市级地区</label><select id="subregion-select" disabled><option value="">不限市级地区</option></select>
           <label for="year-select">年份</label><select id="year-select"><option value="">全部年份</option></select>
           <button type="submit" class="primary-button">查看数据 <span aria-hidden="true">→</span></button>
         </form>
