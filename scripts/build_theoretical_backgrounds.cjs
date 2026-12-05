@@ -91,6 +91,7 @@ for(const r of regions){const code=String(r.code),a=anchor(r);if(!a){missing.pus
  if(Object.values(fields).some(v=>!v))missing.push({code:r.code,name:r.name,reason:'分类未完整',text:a.text,fields});
  out[r.code]={name:r.name,...fields,scope:a.scope,climateDescription:a.text,reference:a.source,theoryReferences:[shared.china,shared.belts,shared.natural,...(code.startsWith('23')?[{title:'国家林业和草原局. 关于造林区域划分与黑龙江中温带区域的提案复文[EB/OL]. 2021',url:'https://www.forestry.gov.cn/c/www/gkjyfw/96441.jhtml'}]:[])],basis:'教材尺度的区域背景概括。气候与热量、水分描述参照地区资料；理论自然带按教材地带性关系整理，不代表实际植被覆盖或精确区划叠加。未使用页面逐年温雨数据分类。'};
 }
+fs.mkdirSync('reports',{recursive:true});
 fs.writeFileSync('reports/theoretical-background-draft.json',JSON.stringify(out,null,2));
 fs.writeFileSync('reports/theoretical-background-audit.json',JSON.stringify({total:regions.length,records:Object.keys(out).length,missing},null,2));
 console.log(JSON.stringify({total:regions.length,records:Object.keys(out).length,missing}));

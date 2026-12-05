@@ -1,63 +1,60 @@
-# 降水数据脚本：由你在本机运行
+# 数据处理与维护脚本
 
-当前 `build_data.py` 有三个命令：`inspect` 检查一个年度 NC 的元数据；`prepare-boundaries` 将下载的 DataV GeoJSON 转成用于降水格网统计的边界文件；`build` 逐年计算省级和下一级行政单元的降水统计。用户已成功运行三个命令，`build` 输出覆盖 1901—2025 年，省级 34、下一级 475。后续如需重建，仍只由用户执行。
+这里只保留可复建最终结果、维护网页或执行核验的脚本。原始格网运算由数据持有者在确认过的 Python GIS 环境运行；网页浏览不需要运行这些脚本。
 
-已在本机确认 `E:\anaconda3\envs\python_gis\python.exe` 存在，且该环境目录中有 `xarray` 和 `scipy`。是否能打开此数据的实际 NetCDF 格式，仍须由本次用户运行结果确认。
+## 文件用途
 
-在 PowerShell 中进入本作业目录，然后运行：
+| 文件 | 用途 |
+| --- | --- |
+| `build_data.py` | 降水统一入口：检查原始资料、准备边界、按年统计省市降水；支持年度检查点。 |
+| `build_temperature.py` | 将逐月平均气温按实际月天数汇总，再计算同一边界框架的区域年平均气温。 |
+| `inspect_temperature.py` | 检查气温变量、单位、坐标，并与降水格网比较。 |
+| `audit_grid_alignment.py` | 只读核查格网行方向、格网中心和边界对齐。 |
+| `fill_missing_regions.py` | 为原有空值地区重算可获取格网统计，保留原有非空值和低覆盖质量标记。 |
+| `package_web.py` | 读取现成 JSON 和照片清单，生成 `data/web-bundle.js` 及两页照片署名；不运行原始格网统计。 |
+| `optimize_web_photos.py` | 从素材清单中的照片原件重建较小的 WebP 展示图。 |
+| `build_theoretical_backgrounds.cjs` | 根据已整理资料与校订生成独立地理背景和网页版本。 |
+| `verify_backgrounds.cjs` | 检查 509 个地区的背景字段、来源、典型地理误分及单年/多年档案渲染。 |
+| `verify_release_data.py` | 只读检查降水数据结构、值域、质量标记及文件校验值。 |
 
-```powershell
-& "E:\anaconda3\envs\python_gis\python.exe" ".\scripts\build_data.py" inspect --year 2025
-```
+## 常用维护操作
 
-默认读取 `D:\China_Pre_1901_2025_from_CRUv4.10\pre_2025.rar`，报告写到 `reports\source-inspection.json`。样本 NC 的临时占用预计接近 1 GiB；脚本要求临时目录至少有 2 GiB 空闲空间。如果系统临时目录空间不足，可先自行建立有空间的临时目录，再加 `--scratch "D:\你的临时目录"`。不要把临时目录放在 WPS 同步文件夹中。
+从仓库根目录运行。下文的 `python` 应指向你已确认可用的环境，不要求使用某台电脑的固定安装路径。
 
-2025 年报告已收到并核对：`pre(time,lat,lon)`、12 个月、原始 `int16`，`unit=0.1 mm`、`missing_value=-32768.0`。`build` 会先屏蔽缺测值，再按 0.1 倍解码为 mm/月，累加成每年降水量。
-
-## build 的输入与当前状态
-
-已从阿里云 DataV GeoAtlas 公共接口下载 36 个原始 GeoJSON 到 `data/boundaries/raw-datav/`：全国 34 个省级区域和南海要素、33 份省级下钻文件（共 475 个下一级区域）、全国轮廓与台湾省轮廓。台湾省的 `_full` 下钻文件在该接口返回 404，因此全国层仍能悬停台湾省，但点击后应提示下一级边界暂缺。原始 DataV 数据不能直接交给 `build`：它采用高德边界口径，坐标与降水 NC 格网需要对齐；脚本的 `prepare-boundaries` 用迭代近似法将 GCJ-02 坐标转为 WGS84，并统一属性字段。转换结果仍应人工与合规底图目视核对。
-
-边界准备步骤已完成，先前使用的命令如下，无须为本次构建重复运行：
-
-```powershell
-& "E:\anaconda3\envs\python_gis\python.exe" ".\scripts\build_data.py" prepare-boundaries
-```
-
-已生成 `data/boundaries/provinces.geojson`、`data/boundaries/subregions.geojson` 和 `data/boundaries/boundary_report.json`；只读核查显示 509 个输出面的几何均有效。台湾省保留省级形状，但此来源没有其下一级文件。`build` 会拒绝无效面；不要直接用 `data/boundaries/raw-datav/` 下的原始文件运行。
-
-默认处理 1901—2025 年，比较 1961—1990 与 1991—2020 两个等长时段。脚本逐年临时解压一个 NC、分块计算、检查格网和单位，输出到 `data/processed/rainfall_admin.json`，另写 `precipitation/output/build_report.json` 与 `data/processed/status.json`。省市统计采用格网中心归属和按纬度余弦加权；覆盖率指源栅格范围内行政区域采样格网的有效比例，不能代表国界外或栅格范围外岛礁的完整覆盖。
-
-## 完整构建命令（已由用户运行）
-
-以下命令已由用户在 PowerShell 中执行。它读取 `D:\China_Pre_1901_2025_from_CRUv4.10` 的年度压缩包，逐年写检查点，可中断后继续。我没有替用户运行降水计算。
+更新已完成的统计 JSON 或照片清单后：
 
 ```powershell
-& "E:\anaconda3\envs\python_gis\python.exe" ".\scripts\build_data.py" build --provinces ".\data\boundaries\provinces.geojson" --subregions ".\data\boundaries\subregions.geojson"
+python .\scripts\package_web.py
 ```
 
-运行前脚本会核验 1901—2025 年的压缩包、临时目录空闲空间、边界几何和比较时段。若你的系统临时目录空间不足，可加 `--scratch "D:\你选定的临时目录"`。临时目录不要设在 WPS 同步文件夹内。
-
-长时间处理会在 `data/processed/checkpoints/` 为完成的年度写检查点；同一边界和覆盖阈值下中断后可继续，已完成的后续年份无需重复计算。首年仍会重新读取，以核对格网并重建分区栅格。不要手动修改检查点。
-
-DataV GeoAtlas 的[官方说明](https://help.aliyun.com/zh/datav/datav-6-0/user-guide/datav-geoatlas-widget/)指出边界来自高德，可在线导出，供学习交流。原始文件接口是 `https://geo.datav.aliyun.com/areas_v3/bound/{adcode}_full.json`。页面公开展示地图时，还需单独核对底图审图号、版图要素与数据使用范围；DataV 原始矢量并不自动成为已审定的最终地图。处理脚本始终只由你运行。
-# 仅补被覆盖门槛拦下的地区
-
-已核查 2025 年原始格网与行政边界的行方向、格网中心和抽样区域，见 `reports/grid-alignment-audit.json`。现有数据中 39 个地区的全部年份为空，但都存在有效格网。补值脚本只计算这些空值，保留所有原有非空数值，并在低覆盖结果上记录 `data_quality=grid_sample_estimate`；此值仅代表有数据格网，不能解释为完整行政区均值。三沙市等极低覆盖区域在网页显示覆盖率与代表性提示。
-
-先看计划（不处理原始数据）：
+重建地理背景并核验：
 
 ```powershell
-$map = (Get-Location).Path
-& 'E:\anaconda3\envs\python_gis\python.exe' "$map\scripts\fill_missing_regions.py" --plan
+node .\scripts\build_theoretical_backgrounds.cjs --publish
+node .\scripts\verify_backgrounds.cjs
 ```
 
-由数据持有者运行补值（会读取 1901—2025 年原始压缩包，完成后自动更新网页离线数据包）：
+更新照片展示副本后重新打包：
 
 ```powershell
-$map = (Get-Location).Path
-& 'E:\anaconda3\envs\python_gis\python.exe' "$map\scripts\fill_missing_regions.py"
+python .\scripts\optimize_web_photos.py
+python .\scripts\package_web.py
 ```
 
-脚本可从逐年检查点续跑。完成时备份旧结果为 `data/processed/rainfall_admin.before_missing_fill.json`，报告在 `precipitation/output/missing_fill_report.json`。原始 RAR 不修改。
+## 从原始格网重建
 
+先确认 Python 环境、原始资料路径、解压工具和临时空间。原始 RAR 不放进仓库；请用对应脚本的 `--help` 查看本机可配置路径，不要直接沿用其他电脑的路径。
+
+```powershell
+python .\scripts\build_data.py --help
+python .\scripts\build_temperature.py --help
+python .\scripts\fill_missing_regions.py --help
+```
+
+降水边界与统计的处理顺序为 `inspect` → `prepare-boundaries` → `build`；气温先检查变量、单位及格网，再运行年度构建。已完成统计不必为修改页面而重新计算。
+
+最终年度统计放在 `data/processed/`，供三个模块共同读取。降水输入检查、输出质量报告分别放在 `precipitation/input/`、`precipitation/output/`；气温相应材料放在 `temperature/`。对齐核查及发布核验报告放在 `reports/`，不上传公网。年度检查点是本地断点续算资料，不随网页发布。
+
+## 地理背景的适用范围
+
+背景构建读取 `data/zoning/climate-sources.json` 等已整理依据，不依赖搜图或搜索候选缓存。分类采用教材尺度的区域概括：跨区并列，山地保留垂直差异；理论自然带不表示实际植被覆盖。未用本项目逐年温雨值推断正式区划归属。
