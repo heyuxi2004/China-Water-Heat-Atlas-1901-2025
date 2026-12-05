@@ -5,7 +5,7 @@
 
 本作品以中国 1 km 逐月降水、逐月平均气温数据为基础，将 1901—2025 年的区域年降水量和年平均气温制作成可交互的全国图集。图集包含**降水、气温、水热综合**三个模块，既能查看空间差异，也能追踪地区的年际变化，并结合教材尺度的地理背景理解水热条件。
 
-[在线打开图集](https://heyuxi2004.github.io/1901-2025-China-Yearly-Precipitation-Dataset/) · [直接进入水热综合](https://heyuxi2004.github.io/1901-2025-China-Yearly-Precipitation-Dataset/climate.html#atlas)
+[在线打开图集](https://heyuxi2004.github.io/China-Water-Heat-Atlas-1901-2025/) · [直接进入水热综合](https://heyuxi2004.github.io/China-Water-Heat-Atlas-1901-2025/climate.html#atlas)
 
 ## 三个模块可以做什么
 
