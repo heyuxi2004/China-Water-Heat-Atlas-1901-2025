@@ -6,7 +6,9 @@
   const T_BREAKS=[0,10,18,24];
   const TEMP_LABELS=['<0℃','0—10℃','10—18℃','18—24℃','≥24℃'];
   const TEMP_DOMAINS=['0℃以下温度域','冷温域','暖温域','亚热域','热带温度域'];
-  const PALETTE=[['#a292b3','#b698af','#c99d9f','#d9a18d','#e2ab7d'],['#91a8bc','#a4b8bf','#bdc6bd','#cfc8ad','#ddc896'],['#538fa5','#609fa6','#75ad9b','#94b58a','#b5bb78']];
+  // Blue–orange hue direction, ordered lightness, and redundant precipitation textures.
+  // Adapted palette: do not claim ColorBrewer certification for this 3 × 5 matrix.
+  const PALETTE=[['#b5cee2','#c5dce2','#dddcd1','#edcf9a','#e5b7a1'],['#6f9fc7','#83b9c1','#b9b8a5','#d5ae68','#cc8b69'],['#285e8b','#367f8b','#73796b','#97732c','#975236']];
   const MUTED_COLOR='#e4e8e4';
   const $=id=>document.getElementById(id);
   const svg=(tag,attrs={})=>{const el=document.createElementNS(NS,tag);for(const [key,value] of Object.entries(attrs))el.setAttribute(key,String(value));return el;};
@@ -35,7 +37,7 @@
     for(const [code,entry] of records){state.values.set(code,{p:valueFor(entry.p,'precipitation_mm',chosen),t:valueFor(entry.t,'temperature_c',chosen)});}
   }
   function classIndex(value,breaks){let index=0;while(index<breaks.length&&value>=breaks[index])index++;return index;}
-  function group(p,t){if(p===null||t===null)return null;const pi=classIndex(p,P_BREAKS),ti=classIndex(t,T_BREAKS);return {pi,ti,color:PALETTE[pi][ti]};}
+  function group(p,t){if(p===null||t===null)return null;const pi=classIndex(p,P_BREAKS),ti=classIndex(t,T_BREAKS);return {pi,ti,color:PALETTE[pi][ti],paint:pi===0?PALETTE[pi][ti]:`url(#water-heat-${pi}-${ti})`};}
   const fmt=(value,unit)=>value===null?'暂无数据':`${value.toFixed(2)} ${unit}`;
   function candidates(){
     const result=new Map();for(const scope of state.scopes){let group=[];
@@ -71,17 +73,30 @@
   function geometryPath(geometry,point){const polys=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;let d='';for(const poly of polys)for(const ring of poly){ring.forEach(([lon,lat],i)=>{const [x,y]=point(lon,lat);d+=`${i?'L':'M'}${x.toFixed(1)},${y.toFixed(1)}`;});d+='Z';}return d;}
   function select(code,scroll=true){if(!records.has(code))return;if(!records.get(code).parent_code&&state.scope==='province-all'&&subregions.some(feature=>String(feature.properties.parent_code)===code)){openProvince(code);return;}state.selected=code;renderLegend();renderMap();renderScatter();renderMatches();renderDetail();if(scroll)$('climate-detail-title').scrollIntoView({behavior:'smooth',block:'nearest'});}
   function openProvince(code){$('region-select').value=code;applyFilters();state.selected=code;renderLegend();renderMap();renderScatter();renderMatches();renderDetail();}
+  function ensurePatterns(){
+    if($('water-heat-patterns'))return;
+    const defs=svg('defs',{id:'water-heat-patterns'});
+    for(let pi=1;pi<3;pi++)for(let ti=0;ti<5;ti++){
+      const pattern=svg('pattern',{id:`water-heat-${pi}-${ti}`,width:12,height:12,patternUnits:'userSpaceOnUse'});
+      pattern.append(svg('rect',{width:12,height:12,fill:PALETTE[pi][ti]}));
+      if(pi===1)pattern.append(svg('circle',{cx:6,cy:6,r:1.35,fill:'#193b4c','fill-opacity':.48}));
+      else pattern.append(svg('path',{d:'M-3 3L3 -3M0 12L12 0M9 15L15 9',fill:'none',stroke:'#ffffff','stroke-opacity':.48,'stroke-width':1.35}));
+      defs.append(pattern);
+    }
+    $('climate-map').prepend(defs);
+  }
   function renderLegend(){
     const target=$('climate-legend');clear(target);
-    const heading=el('div',undefined,'legend-heading');heading.append(el('strong','水热组合色'),el('span','灰色为不符合当前筛选的地区'));target.append(heading);
+    const heading=el('div',undefined,'legend-heading');heading.append(el('strong','水热组合色'),el('span','灰色为不符合条件；降水由素面、点纹到斜纹递增'));target.append(heading);
     const grid=el('div',undefined,'bivar-grid');
     grid.append(el('span','降水 / 气温'));
     for(const label of TEMP_LABELS)grid.append(el('span',label,'legend-column'));
     const chosen=state.values.get(state.selected),selectedGroup=group(chosen?.p.value??null,chosen?.t.value??null);
-    for(let pi=2;pi>=0;pi--){grid.append(el('span',[`<${P_BREAKS[0]}`,`${P_BREAKS[0]}—${P_BREAKS[1]}`,`≥${P_BREAKS[1]}`][pi]+' mm','legend-row'));for(let ti=0;ti<TEMP_LABELS.length;ti++){const cell=el('span',undefined,'legend-swatch');cell.style.background=PALETTE[pi][ti];if(selectedGroup?.pi===pi&&selectedGroup.ti===ti){cell.classList.add('is-selected');cell.title=`${records.get(state.selected)?.name||'当前地区'}所在色块`;}grid.append(cell);}}
+    for(let pi=2;pi>=0;pi--){grid.append(el('span',[`<${P_BREAKS[0]}`,`${P_BREAKS[0]}—${P_BREAKS[1]}`,`≥${P_BREAKS[1]}`][pi]+' mm','legend-row'));for(let ti=0;ti<TEMP_LABELS.length;ti++){const cell=el('span',undefined,'legend-swatch');cell.style.backgroundColor=PALETTE[pi][ti];cell.dataset.rainBand=String(pi);cell.setAttribute('aria-label',`降水${['少于400','400至800','至少800'][pi]} mm/年，气温${TEMP_LABELS[ti]}`);cell.title=cell.getAttribute('aria-label');if(selectedGroup?.pi===pi&&selectedGroup.ti===ti){cell.classList.add('is-selected');cell.title=`${records.get(state.selected)?.name||'当前地区'}所在色块`;}grid.append(cell);}}
     target.append(grid);
   }
   function renderMap(){
+    ensurePatterns();
     const shapes=$('climate-map-shapes'),outlines=$('climate-map-outlines'),labels=$('climate-map-labels');clear(shapes);clear(outlines);clear(labels);
     $('climate-tooltip').hidden=true;
     $('climate-map-badge').textContent=`匹配 ${state.matched.length} / ${candidates().length} 个地区`;
@@ -94,8 +109,8 @@
     const cityFeatures=[...subregions,...provinces.filter(feature=>!subregions.some(child=>String(child.properties.parent_code)===String(feature.properties.code)))];
     for(const feature of cityFeatures){
       const code=String(feature.properties.code),value=state.values.get(code),g=group(value?.p.value??null,value?.t.value??null);
-      const parent=String(feature.properties.parent_code||''),isMatch=matched.has(code)||(state.scope==='province-all'&&matched.has(parent)),fill=filtered&&!isMatch?MUTED_COLOR:g?.color||MUTED_COLOR;
-      const path=svg('path',{d:geometryPath(mainGeometry(feature.geometry),(lon,lat)=>mapPoint(lon,lat,t)),fill,stroke:fill,class:'climate-region climate-national-city'});
+      const parent=String(feature.properties.parent_code||''),isMatch=matched.has(code)||(state.scope==='province-all'&&matched.has(parent)),fill=filtered&&!isMatch?MUTED_COLOR:g?.paint||MUTED_COLOR;
+      const path=svg('path',{d:geometryPath(mainGeometry(feature.geometry),(lon,lat)=>mapPoint(lon,lat,t)),fill,stroke:filtered&&!isMatch?MUTED_COLOR:g?.color||MUTED_COLOR,class:'climate-region climate-national-city'});
       if(filtered&&!isMatch)path.classList.add('is-muted');
       if(state.selected===code)path.classList.add('is-active');
       shapes.append(path);
@@ -125,8 +140,8 @@
     for(const feature of features){
       const code=String(feature.properties.code),value=state.values.get(code),g=group(value?.p.value??null,value?.t.value??null);
       const isMatch=state.matched.includes(code),filtered=state.criteria.rain!=='any'||state.criteria.temp!=='any';
-      const fill=filtered&&!isMatch?MUTED_COLOR:g?.color||MUTED_COLOR;
-      const path=svg('path',{d:geometryPath(feature.geometry,(lon,lat)=>mapPoint(lon,lat,t)),fill,stroke:fill,class:'climate-region'});
+      const fill=filtered&&!isMatch?MUTED_COLOR:g?.paint||MUTED_COLOR;
+      const path=svg('path',{d:geometryPath(feature.geometry,(lon,lat)=>mapPoint(lon,lat,t)),fill,stroke:filtered&&!isMatch?MUTED_COLOR:g?.color||MUTED_COLOR,class:'climate-region'});
       if(filtered&&!isMatch)path.classList.add('is-muted');
       if(state.selected===code)path.classList.add('is-active');
       path.setAttribute('tabindex','0');path.setAttribute('role','button');path.setAttribute('aria-label',`${feature.properties.name}，降水 ${fmt(value?.p.value??null,'mm/年')}，气温 ${fmt(value?.t.value??null,'℃')}`);
@@ -149,8 +164,8 @@
     const clip=svg('clipPath',{id:'climate-inset-clip'});clip.append(svg('rect',{x:617,y:519,width:160,height:151}));frame.append(clip);
     const land=svg('g',{'clip-path':'url(#climate-inset-clip)',class:'inset-land'});
     const selected=new Set(state.matched),filtered=state.criteria.rain!=='any'||state.criteria.temp!=='any';
-    for(const feature of subregions){let visible=false;eachPoint(feature.geometry,([lon,lat])=>{if(lon>=x0&&lon<=x1&&lat>=3&&lat<=26)visible=true;});if(!visible)continue;const code=String(feature.properties.code),parent=String(feature.properties.parent_code),v=state.values.get(code),g=group(v?.p.value??null,v?.t.value??null),isMatch=selected.has(code)||(state.scope==='province-all'&&selected.has(parent)),fill=filtered&&!isMatch?MUTED_COLOR:g?.color||MUTED_COLOR;land.append(svg('path',{d:geometryPath(feature.geometry,point),fill,stroke:fill,class:'inset-city'}));}
-    for(const feature of provinces){const code=String(feature.properties.code);if(subregions.some(child=>String(child.properties.parent_code)===code))continue;let visible=false;eachPoint(feature.geometry,([lon,lat])=>{if(lon>=x0&&lon<=x1&&lat>=3&&lat<=26)visible=true;});if(!visible)continue;const v=state.values.get(code),g=group(v?.p.value??null,v?.t.value??null),fill=filtered&&!selected.has(code)?MUTED_COLOR:g?.color||MUTED_COLOR;land.append(svg('path',{d:geometryPath(feature.geometry,point),fill,stroke:fill,class:'inset-city'}));}
+    for(const feature of subregions){let visible=false;eachPoint(feature.geometry,([lon,lat])=>{if(lon>=x0&&lon<=x1&&lat>=3&&lat<=26)visible=true;});if(!visible)continue;const code=String(feature.properties.code),parent=String(feature.properties.parent_code),v=state.values.get(code),g=group(v?.p.value??null,v?.t.value??null),isMatch=selected.has(code)||(state.scope==='province-all'&&selected.has(parent)),fill=filtered&&!isMatch?MUTED_COLOR:g?.paint||MUTED_COLOR;land.append(svg('path',{d:geometryPath(feature.geometry,point),fill,stroke:filtered&&!isMatch?MUTED_COLOR:g?.color||MUTED_COLOR,class:'inset-city'}));}
+    for(const feature of provinces){const code=String(feature.properties.code);if(subregions.some(child=>String(child.properties.parent_code)===code))continue;let visible=false;eachPoint(feature.geometry,([lon,lat])=>{if(lon>=x0&&lon<=x1&&lat>=3&&lat<=26)visible=true;});if(!visible)continue;const v=state.values.get(code),g=group(v?.p.value??null,v?.t.value??null),fill=filtered&&!selected.has(code)?MUTED_COLOR:g?.paint||MUTED_COLOR;land.append(svg('path',{d:geometryPath(feature.geometry,point),fill,stroke:filtered&&!selected.has(code)?MUTED_COLOR:g?.color||MUTED_COLOR,class:'inset-city'}));}
     for(const feature of provinces)land.append(svg('path',{d:geometryPath(feature.geometry,point),class:'inset-province-outline'}));
     frame.append(land);
     frame.append(svg('path',{d:geometryPath(sea.geometry,point),class:'inset-sea-line'}));
